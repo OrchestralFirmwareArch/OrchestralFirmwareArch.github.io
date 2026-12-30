@@ -1,1 +1,7 @@
 # Author LK
+title: Embedded Firmware Engineering
+
+description: >
+  Practical engineering patterns across embedded firmware, communication systems and application software.
+
+theme: jekyll-theme-minimal
