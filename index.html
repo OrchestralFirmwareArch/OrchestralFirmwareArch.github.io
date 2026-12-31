@@ -49,7 +49,14 @@
     .tech span { font-size: .8rem; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; }
     figure { margin: 0; }
     .portrait { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
-    .portrait img { aspect-ratio: 3/2; object-fit: cover; object-position: center; }
+    .portrait img { 
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3/2;
+      object-fit: contain;
+      object-position: center;
+    }
     figcaption { padding: 12px 16px; color: var(--muted); font-size: .86rem; }
     section { padding-block: 48px; border-top: 1px solid var(--border); }
     .section-intro { max-width: 68ch; margin-bottom: 24px; }
@@ -90,7 +97,9 @@
       .hero, .feature { grid-template-columns: 1fr; }
       .hero { padding-block: 38px 42px; }
       .portrait { max-width: 420px; }
-      .portrait img { aspect-ratio: 3/2; }
+      .portrait img { 
+        aspect-ratio: 3/2;
+      }
       section { padding-block: 36px; }
       .capabilities, .gallery { grid-template-columns: 1fr; }
       .card { padding: 18px; }
@@ -173,15 +182,15 @@
         <p class="section-intro">A closer look at a commercially available Microchip PIC32 MZ EF Curiosity 2.0 development board and general embedded development equipment. These photographs illustrate the hardware environment, not a proprietary product design or system architecture.</p>
         <div class="gallery">
           <figure class="photo">
-            <div class="image-frame"><img class="rotate" src="assets/images/IMG_5701.webp" alt="Close-up of a commercial PIC32 MZ EF Curiosity development board" width="1536" height="1152" loading="lazy"></div>
+            <div class="image-frame"><img class="rotate" src="assets/images/IMG_5701.jpeg" alt="Close-up of a commercial PIC32 MZ EF Curiosity development board" width="1536" height="1152" loading="lazy"></div>
             <figcaption><strong>Development board</strong>Microcontroller and expansion interfaces.</figcaption>
           </figure>
           <figure class="photo">
-            <div class="image-frame"><img src="assets/images/IMG_5700.webp" alt="Full view of the red PIC32 MZ EF Curiosity 2.0 development board" width="1152" height="1536" loading="lazy"></div>
+            <div class="image-frame"><img src="assets/images/IMG_5700.jpeg" alt="Full view of the red PIC32 MZ EF Curiosity 2.0 development board" width="1152" height="1536" loading="lazy"></div>
             <figcaption><strong>Peripheral exploration</strong>Evaluation hardware for firmware development.</figcaption>
           </figure>
           <figure class="photo">
-            <div class="image-frame"><img src="assets/images/IMG_5702.webp" alt="Commercial development board with a Microchip programmer on a workbench" width="1536" height="1152" loading="lazy"></div>
+            <div class="image-frame"><img src="assets/images/IMG_5702.jpeg" alt="Commercial development board with a Microchip programmer on a workbench" width="1536" height="1152" loading="lazy"></div>
             <figcaption><strong>Debugging environment</strong>Hands-on programming and hardware validation tools.</figcaption>
           </figure>
         </div>
