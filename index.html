@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Orchestral Firmware Architecture — embedded firmware and systems engineering, independent reference implementations, and practical verification.">
+  <title>Orchestral Firmware Architecture | Embedded Firmware &amp; Systems Engineering</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c1522;
+      --panel: #142235;
+      --border: #2d4056;
+      --text: #f2f6fc;
+      --muted: #b8c7d8;
+      --accent: #6ce1cb;
+      --max: 1160px;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    img { display: block; width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.06; letter-spacing: -.055em; margin-bottom: 22px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.03em; margin-bottom: 12px; }
+    h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: 8px; }
+    p { color: var(--muted); margin-bottom: 16px; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: absolute; left: 16px; top: -100px; padding: 8px 12px; background: var(--accent); color: var(--bg); z-index: 5; }
+    .skip:focus { top: 10px; }
+    header { border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 78px; flex-wrap: wrap; padding-block: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: .93rem; font-weight: 750; color: var(--text); text-decoration: none; letter-spacing: .02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--accent); border: 1px solid #4f8f8b; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92rem; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
+    nav a:hover, .brand:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: 66px 70px; }
+    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; margin-bottom: 16px; }
+    .lede { font-size: clamp(1.03rem, 1.8vw, 1.18rem); max-width: 55ch; margin-bottom: 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .button { display: inline-flex; align-items: center; gap: 8px; padding: 12px 17px; color: var(--text); font-weight: 675; font-size: .9rem; text-decoration: none; border: 1px solid var(--border); border-radius: 8px; }
+    .primary { color: #0b2025; background: var(--accent); border-color: var(--accent); }
+    .button:hover { box-shadow: 0 0 0 2px #6ce1cb50; }
+    .tech { display: flex; gap: 8px; flex-wrap: wrap; color: var(--muted); }
+    .tech span { font-size: .8rem; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; }
+    figure { margin: 0; }
+    .portrait { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+    .portrait img { aspect-ratio: 4/4.5; object-fit: cover; object-position: center 37%; }
+    figcaption { padding: 12px 16px; color: var(--muted); font-size: .86rem; }
+    section { padding-block: 48px; border-top: 1px solid var(--border); }
+    .section-intro { max-width: 68ch; margin-bottom: 24px; }
+    .capabilities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { padding: 21px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+    .card p { font-size: .9rem; margin-bottom: 0; }
+    .code-label { display: block; color: var(--accent); font: 650 .85rem ui-monospace, SFMono-Regular, Consolas, monospace; margin-bottom: 16px; }
+    .feature { display: grid; grid-template-columns: .95fr 1.05fr; gap: 32px; align-items: center; padding: 28px; }
+    .feature h3 { font-size: 1.45rem; }
+    .diagram { background: #0d1928; border: 1px solid var(--border); border-radius: 10px; padding: 23px 12px; }
+    .flow { display: grid; grid-template-columns: 1fr 32px 1fr; align-items: center; gap: 5px; text-align: center; }
+    .node { min-width: 0; border: 1px solid #4f8f8b; border-radius: 9px; padding: 14px 8px; background: #1b3043; font-weight: 700; font-size: .87rem; }
+    .node small { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); margin-top: 3px; }
+    .arrow { color: var(--accent); font-size: 1.35rem; }
+    .diagram p { font-size: .8rem; text-align: center; margin: 14px 0 0; }
+    .status { color: var(--accent); font-weight: 650; font-size: .83rem; margin-bottom: 15px; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .photo { overflow: hidden; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+    .photo .image-frame { background: #0a1420; aspect-ratio: 4/3; overflow: hidden; position: relative; }
+    .photo img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
+    .photo .rotate { transform: rotate(180deg); }
+    .photo strong { color: var(--text); display: block; font-size: .93rem; margin-bottom: 3px; }
+    .photo figcaption { min-height: 90px; }
+    .about { max-width: 82ch; }
+    .about p:last-child { margin-bottom: 0; }
+    footer { border-top: 1px solid var(--border); padding-block: 24px; color: var(--muted); font-size: .84rem; }
+    .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 40px)); }
+      .capabilities { grid-template-columns: repeat(2, 1fr); }
+      .feature { gap: 20px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { gap: 16px; min-height: unset; }
+      nav { gap: 12px 17px; }
+      .hero, .feature { grid-template-columns: 1fr; }
+      .hero { padding-block: 38px 42px; }
+      .portrait { max-width: 420px; }
+      .portrait img { aspect-ratio: 4/4; }
+      section { padding-block: 36px; }
+      .capabilities, .gallery { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .photo figcaption { min-height: unset; }
+      .feature { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">OF</span> Orchestral Firmware Architecture</a>
+      <nav aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#work">Portfolio</a>
+        <a href="#lab">Hardware lab</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/OrchestralFirmwareArch">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Embedded firmware &amp; systems engineering</p>
+        <h1>Engineering across system boundaries.</h1>
+        <p class="lede">I bring together hardware, embedded firmware and application software through modular design, disciplined integration and evidence-based verification.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my engineering work <span aria-hidden="true">→</span></a>
+          <a class="button" href="https://github.com/OrchestralFirmwareArch">View GitHub profile</a>
+        </div>
+        <div class="tech" aria-label="Technical areas">
+          <span>Embedded C</span><span>RTOS</span><span>Bare-metal</span><span>DMA</span><span>C# / WPF</span>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/images/IMG_5617.jpeg" alt="Firmware engineer working at a computer and electronics workbench" width="1152" height="1536" fetchpriority="high">
+        <figcaption>Hands-on engineering, from low-level firmware to system integration.</figcaption>
+      </figure>
+    </div>
+    <section id="capabilities">
+      <div class="wrap">
+        <h2>Core engineering capabilities</h2>
+        <p class="section-intro">A multidisciplinary approach to developing reliable embedded systems, with clear boundaries between application logic and hardware resources.</p>
+        <div class="capabilities">
+          <div class="card"><span class="code-label">C / MCU</span><h3>Embedded firmware</h3><p>Peripheral integration, DMA, memory ownership, interrupts and deterministic state machines.</p></div>
+          <div class="card"><span class="code-label">RTOS / IO</span><h3>Communication systems</h3><p>Binary messaging, protocol validation, synchronization and transport abstraction.</p></div>
+          <div class="card"><span class="code-label">C# / WPF</span><h3>Software integration</h3><p>Asynchronous host communication, diagnostic interfaces and cross-language interoperability.</p></div>
+          <div class="card"><span class="code-label">TEST / CI</span><h3>System verification</h3><p>Incremental bring-up, reproducible tests, defensive programming and regression methodology.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="work">
+      <div class="wrap">
+        <h2>Featured engineering pattern</h2>
+        <p class="section-intro">Standalone educational demonstrations of general engineering principles.</p>
+        <article class="card feature">
+          <div class="diagram" aria-label="Independent demonstration: C sharp request generator and C responder exchange synthetic messages through an abstract transport">
+            <div class="flow">
+              <div class="node">C# client<small>Encode and validate</small></div>
+              <span class="arrow" aria-hidden="true">⇄</span>
+              <div class="node">C responder<small>Parse and reply</small></div>
+            </div>
+            <p>Hardware-independent transport · Synthetic test data</p>
+          </div>
+          <div>
+            <h3>Cross-Language Binary Messaging</h3>
+            <p>Explore explicit serialization, request/response correlation, CRC validation and caller-owned buffers through a generic Binary Echo example.</p>
+            <p class="status">Reference C test: 10 host-based assertions passed. C# and cross-language verification pending.</p>
+            <a class="button" href="patterns/binary-echo.html">Read the engineering article <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="lab">
+      <div class="wrap">
+        <h2>Hardware development lab</h2>
+        <p class="section-intro">A closer look at a commercially available Microchip PIC32 MZ EF Curiosity 2.0 development board and general embedded development equipment. These photographs illustrate the hardware environment, not a proprietary product design or system architecture.</p>
+        <div class="gallery">
+          <figure class="photo">
+            <div class="image-frame"><img class="rotate" src="assets/images/IMG_5701.webp" alt="Close-up of a commercial PIC32 MZ EF Curiosity development board" width="1536" height="1152" loading="lazy"></div>
+            <figcaption><strong>Development board</strong>Microcontroller and expansion interfaces.</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="image-frame"><img src="assets/images/IMG_5700.webp" alt="Full view of the red PIC32 MZ EF Curiosity 2.0 development board" width="1152" height="1536" loading="lazy"></div>
+            <figcaption><strong>Peripheral exploration</strong>Evaluation hardware for firmware development.</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="image-frame"><img src="assets/images/IMG_5702.webp" alt="Commercial development board with a Microchip programmer on a workbench" width="1536" height="1152" loading="lazy"></div>
+            <figcaption><strong>Debugging environment</strong>Hands-on programming and hardware validation tools.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap about">
+        <h2>Engineering philosophy</h2>
+        <p>My focus is on the intersection of embedded firmware, communication software and hardware integration. I value careful interface design, explicit resource ownership, rigorous verification and continuous learning.</p>
+        <p>Orchestral Firmware Architecture is a professional knowledge-sharing initiative. Public examples use independent educational implementations and synthetic data. I respect intellectual property, confidentiality and the contributions of mentors and collaborators.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot"><span>Orchestral Firmware Architecture · Embedded Systems Engineering</span><a href="https://github.com/OrchestralFirmwareArch">GitHub profile</a></div>
+  </footer>
+</body>
+</html>
