@@ -1,0 +1,57 @@
+/* Scoped to the photo and the optional full-size greeting. */
+#ofa-ny27 .ny-stage { position: relative; isolation: isolate; container-type: inline-size; }
+#ofa-ny27 .ny-stage > img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; }
+:is(#ofa-ny27, #ofa-card27) canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+#ofa-ny27 .ny-tools {
+  position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px;
+}
+:is(#ofa-ny27, #ofa-card27) .ny-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: #fff6df; background: rgb(9 19 34 / .90); border: 1px solid rgb(255 226 153 / .53);
+  font: 600 .82rem/1.15 system-ui, sans-serif; text-decoration: none;
+  border-radius: 99px; min-height: 40px; padding: 0 14px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+:is(#ofa-ny27, #ofa-card27) .ny-button[hidden] { display:none; }
+:is(#ofa-ny27, #ofa-card27) .ny-button:hover {
+  color: white; border-color: #ffdb88; background-color: #24334b;
+}
+:is(#ofa-ny27, #ofa-card27) .ny-button:focus-visible {
+  outline: 3px solid #7df4dc; outline-offset: 2px;
+}
+:is(#ofa-ny27, #ofa-card27) .ny-toggle { width: 40px; padding: 0; }
+:is(#ofa-ny27, #ofa-card27) svg { display: block; flex: none; color: #ffda8c; }
+#ofa-ny27 .ny-open { cursor: zoom-in; }
+#ofa-ny27 .ny-stage[data-zoom] > img { cursor: zoom-in; }
+@container (max-width: 280px) {
+  #ofa-ny27 .ny-tools { left: 5px; bottom: 5px; gap: 4px; }
+  #ofa-ny27 .ny-open { padding-inline: 8px; font-size: .76rem; gap: 4px; }
+}
+#ofa-card27 {
+  position: fixed; inset: 0; color: white; margin: auto; overflow: hidden;
+  padding: 0; border: 1px solid #526073; border-radius: 18px;
+  width: min(96vw, 1120px); max-width: 96vw; height: min(92vh, 78vw, 790px); height: min(92dvh, 78vw, 790px);
+  max-height: 96vh; background: radial-gradient(ellipse at 50% 42%, #263957, #091630 57%, #030b19);
+  box-shadow: 0 16px 80px #02060eca;
+}
+#ofa-card27::backdrop { background: rgb(1 6 17 / .84); }
+#ofa-card27[open] { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; }
+#ofa-card27 .ny-card {
+  position: relative; width: min(74%, 102vh, 834px); width: min(74%, 102dvh, 834px);
+  max-height: calc(100% - 132px); height: auto; aspect-ratio: 3 / 2; object-fit: contain;
+  border-radius: 8px;
+  filter: drop-shadow(0 0 28px #e1ae372b); pointer-events: none; min-width: 0; min-height: 0;
+}
+#ofa-card27 .ny-close { position: absolute; top: 12px; right: 12px; padding: 0; width: 42px; height: 42px; }
+#ofa-card27 .ny-toggle { position: absolute; bottom: 14px; width: auto; padding: 0 16px; }
+@media(max-width: 650px) {
+  #ofa-card27 { height: min(90vh, 106vw); height: min(90dvh, 106vw); }
+  #ofa-card27 .ny-card { width: min(90%, 106vh); width: min(90%, 106dvh); }
+}
+@media(max-height: 390px) {
+  #ofa-card27 .ny-card { max-height: 85%; max-width: calc(100% - 128px); }
+  #ofa-card27 .ny-toggle { right: 12px; bottom: 10px; width: 42px; padding: 0; }
+  #ofa-card27 .ny-toggle span { display: none; }
+}
